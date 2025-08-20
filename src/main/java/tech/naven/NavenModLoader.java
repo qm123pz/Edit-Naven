@@ -36,25 +36,5 @@ public class NavenModLoader {
     }
 
     private void onScreenOpening(final ScreenEvent.Opening event) {
-        // 当即将打开主菜单时，若用户名未设置，则替换为我们的输入界面
-        if (event.getScreen() instanceof TitleScreen) {
-            // 先进行一次 HWID 白名单校验
-            if (!hwidChecked) {
-                cachedHwid = HwidChecker.computeHWID();
-                hwidOk = HwidChecker.isWhitelisted(cachedHwid);
-                hwidChecked = true;
-            }
-
-            if (!hwidOk) {
-                // 未在白名单，弹出 HWID 界面并引导退出
-                event.setNewScreen(new HwidScreen(cachedHwid != null ? cachedHwid : "UNKNOWN"));
-                return;
-            }
-
-            String name = NavenUser.getUsername();
-            if (name == null || name.isBlank()) {
-                event.setNewScreen(new NavenUser.UsernameScreen());
-            }
-        }
     }
 }
